@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +29,15 @@ jobs:
         with:
           name: AvtoBrauzer-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      # Telefondan oson yuklab olish uchun: Releases -> "Oxirgi yig'ish"
+      - name: Release'ga joylash
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Oxirgi yig'ish
+          prerelease: true
+          make_latest: false
+          body: "Avtomatik yig'ilgan. Ko'pchilik telefonlar uchun: app-arm64-v8a-debug.apk"
+          files: app/build/outputs/apk/debug/*.apk
