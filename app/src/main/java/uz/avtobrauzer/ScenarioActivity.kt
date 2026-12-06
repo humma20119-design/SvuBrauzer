@@ -16,6 +16,7 @@ class ScenarioActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_scenario)
+        applySystemInsets(findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0))
         nameE = findViewById(R.id.name)
         jsonE = findViewById(R.id.json)
 

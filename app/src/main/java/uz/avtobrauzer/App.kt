@@ -16,3 +16,16 @@ class App : Application() {
         // Browser.runtime() orqali kerak bo'lganda yaratiladi.
     }
 }
+
+/** Android 15+ da ilova butun ekranni egallaydi: status bar, navigatsiya va klaviatura uchun joy qoldiramiz. */
+fun applySystemInsets(root: android.view.View) {
+    androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+        val bars = insets.getInsets(
+            androidx.core.view.WindowInsetsCompat.Type.systemBars() or
+                androidx.core.view.WindowInsetsCompat.Type.displayCutout()
+        )
+        val ime = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.ime())
+        v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+        androidx.core.view.WindowInsetsCompat.CONSUMED
+    }
+}

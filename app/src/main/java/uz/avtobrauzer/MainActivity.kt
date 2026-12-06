@@ -34,6 +34,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        applySystemInsets(findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0))
         gv = findViewById(R.id.gecko)
         urlE = findViewById(R.id.url)
         tabsBtn = findViewById(R.id.tabs)
