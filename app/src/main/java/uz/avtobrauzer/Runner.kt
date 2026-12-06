@@ -91,7 +91,7 @@ object Runner {
     }
 }
 
-/** Ssenariy fayllari: ilova ichidagi files/scenarios/*.json */
+/** Ssenariy fayllari: ilova ichidagi files/scenarios papkasidagi json fayllar */
 object Scenarios {
     fun dir(ctx: Context) = File(ctx.filesDir, "scenarios").apply { mkdirs() }
 
