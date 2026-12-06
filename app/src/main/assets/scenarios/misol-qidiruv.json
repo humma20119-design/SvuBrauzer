@@ -1,0 +1,31 @@
+{
+  "name": "misol-qidiruv",
+  "vars": { "soz": "Prezident maktablari" },
+  "steps": [
+    { "do": "block", "patterns": ["type:image", "type:font", "type:media"] },
+    { "do": "open", "url": "https://html.duckduckgo.com/html/?q={{soz|url}}" },
+    { "do": "waitFor", "sel": ".result__a", "timeout": 15000 },
+    {
+      "do": "readAll",
+      "sel": ".result",
+      "limit": 10,
+      "fields": {
+        "sarlavha": { "sel": ".result__a" },
+        "havola": { "sel": ".result__a", "attr": "href" }
+      },
+      "save": "natijalar"
+    },
+    { "do": "log", "text": "Topildi: {{natijalar.length}} ta" },
+    {
+      "do": "forEach",
+      "list": "{{natijalar}}",
+      "as": "r",
+      "steps": [
+        { "do": "log", "text": "• {{r.sarlavha}}" },
+        { "do": "if", "cond": { "gt": ["{{r_i}}", 3] }, "then": [{ "do": "break" }] }
+      ]
+    },
+    { "do": "unblock" },
+    { "do": "notify", "text": "Qidiruv tugadi: {{natijalar.length}} ta natija" }
+  ]
+}

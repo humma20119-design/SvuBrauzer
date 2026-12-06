@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AvtoBrauzer</string>
+    <string name="a11y_desc">AvtoBrauzer ssenariylariga brauzerdan tashqaridagi tugmalarni bosish, ekranni o\'qish va imo-ishoralar bajarish imkonini beradi.</string>
+</resources>

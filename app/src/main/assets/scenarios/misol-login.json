@@ -1,0 +1,21 @@
+{
+  "name": "misol-login",
+  "context": "akkaunt1",
+  "vars": { "login": "LOGIN", "parol": "PAROL" },
+  "steps": [
+    { "do": "open", "url": "https://example.com/login" },
+    {
+      "do": "if",
+      "cond": { "exists": "input[type=password]" },
+      "then": [
+        { "do": "type", "sel": "input[type=email], input[name*=login], input[type=text]", "text": "{{login}}" },
+        { "do": "type", "sel": "input[type=password]", "text": "{{parol}}" },
+        { "do": "click", "sel": "button[type=submit], input[type=submit]", "waitLoad": true, "retry": 2 }
+      ],
+      "else": [{ "do": "log", "text": "Allaqachon kirilgan" }]
+    },
+    { "do": "read", "sel": "h1", "save": "sarlavha", "optional": true },
+    { "do": "screenshot", "name": "login-natija" },
+    { "do": "log", "text": "Sahifa: {{sarlavha}} ({{url}})" }
+  ]
+}
