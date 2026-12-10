@@ -25,6 +25,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // GeckoView kutubxonalarini APK ichida siqib saqlash: yuklab olinadigan fayl ~2 baravar kichrayadi
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     // GeckoView juda katta: har bir protsessor turi uchun alohida APK
     splits {
         abi {
