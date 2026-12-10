@@ -33,11 +33,10 @@ jobs:
       # Telefondan oson yuklab olish uchun: Releases -> "Oxirgi yig'ish"
       - name: Release'ga joylash
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Oxirgi yig'ish
-          prerelease: true
-          make_latest: false
-          body: "Avtomatik yig'ilgan. Ko'pchilik telefonlar uchun: app-arm64-v8a-debug.apk"
-          files: app/build/outputs/apk/debug/*.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || \
+            gh release create latest --title "Oxirgi yig'ish" --prerelease --latest=false \
+              --notes "Avtomatik yig'ilgan. Ko'pchilik telefonlar uchun: app-arm64-v8a-debug.apk"
+          gh release upload latest app/build/outputs/apk/debug/*.apk --clobber
