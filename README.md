@@ -1,8 +1,19 @@
-# AvtoBrauzer
+# SvuBrauzer
 
 Android uchun shaxsiy brauzer: **GeckoView** (Firefox dvigateli) + to'liq avtomatlashtirish.
 
-## Imkoniyatlar
+## Interfeys (0.2)
+
+- Qorong'i mavzu, pastki panel: ◀ ▶ ⌂ **⚡** [tablar]
+- **⚡ Asboblar paneli**: sahifadan qidirish, xatcho'p, kompyuter rejimi, skrinshot, sahifa kodi,
+  nusxalash/ulashish, reklama bloklash (bloklanganlar soni bilan), tungi rejim, maxfiy tab,
+  alohida akkaunt, cookie'lar, tarmoq kuzatuvi, ssenariylar, **user skriptlar**, **JS konsol**,
+  jurnal, masofaviy boshqaruv, tarix, sozlamalar (bosh sahifa, qidiruv tizimi, User-Agent, ma'lumotlarni tozalash)
+- Tablar paneli: har bir akkaunt o'z rangida, maxfiy tablar binafsha
+- Tablar tugmasini uzoq bosish — yangi tab; 🔒 belgisini bosish — sayt ma'lumoti
+- **User skriptlar**: sayt andozasi (`*kundalik.com*`) bo'yicha har bir sahifa ochilganda JS kod avtomatik ishlaydi
+
+## Avtomatlashtirish imkoniyatlari
 
 - Tablar, `target=_blank` / `window.open` oynalari yangi tabda ochiladi
 - **Alohida akkauntlar**: har bir tab o'z `context`'i bilan (cookie va loginlar bir-biriga aralashmaydi)

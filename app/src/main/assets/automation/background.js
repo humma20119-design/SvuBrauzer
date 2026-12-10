@@ -22,9 +22,18 @@ function isBlocked(d) {
   return rules.some((r) => (r.types && r.types.includes(d.type)) || (r.re && r.re.test(d.url)));
 }
 
+// Reklama bloklagich (SvuBrauzer paneli): ssenariy qoidalaridan alohida
+let adRules = [];
+let blockedCount = 0;
+
+function isAd(d) {
+  return d.type !== "main_frame" && adRules.some((r) => r.re && r.re.test(d.url));
+}
+
 browser.webRequest.onBeforeRequest.addListener(
   (d) => {
-    const blocked = rules.length > 0 && isBlocked(d);
+    const blocked = (rules.length > 0 && isBlocked(d)) || (adRules.length > 0 && isAd(d));
+    if (blocked) blockedCount++;
     if (netlog) {
       port.postMessage({ type: "net", method: d.method, url: d.url, kind: d.type, blocked });
     }
@@ -50,6 +59,13 @@ const handlers = {
   async block(a) {
     for (const p of a.patterns || []) rules.push(compile(String(p)));
     return rules.length;
+  },
+  async adblock(a) {
+    adRules = a.on ? (a.patterns || []).map((p) => compile(String(p))) : [];
+    return adRules.length;
+  },
+  async stats() {
+    return blockedCount;
   },
   async unblock() {
     rules = [];

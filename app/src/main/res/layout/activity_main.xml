@@ -2,47 +2,72 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#0F1115"
     android:orientation="vertical">
 
+    <!-- Yuqori panel: xavfsizlik belgisi, manzil, yangilash -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="56dp"
+        android:background="#161A21"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="4dp">
 
-        <Button
-            android:id="@+id/back"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="44dp"
-            android:layout_height="match_parent"
-            android:text="◀" />
-
-        <EditText
-            android:id="@+id/url"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_weight="1"
-            android:hint="Manzil yoki qidiruv"
-            android:imeOptions="actionGo"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
-            android:selectAllOnFocus="true"
-            android:singleLine="true"
-            android:textSize="15sp" />
+            android:background="@drawable/url_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
 
-        <Button
-            android:id="@+id/tabs"
-            style="?android:attr/borderlessButtonStyle"
+            <TextView
+                android:id="@+id/secure"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingEnd="6dp"
+                android:text="🔒"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/url"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Manzil yoki qidiruv"
+                android:imeOptions="actionGo"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="#E8EAF0"
+                android:textColorHint="#7A8292"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/ctxTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="6dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/reload"
             android:layout_width="44dp"
             android:layout_height="match_parent"
-            android:text="1" />
-
-        <Button
-            android:id="@+id/menu"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="44dp"
-            android:layout_height="match_parent"
-            android:text="⋮" />
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="⟳"
+            android:textColor="#E8EAF0"
+            android:textSize="22sp" />
     </LinearLayout>
 
     <ProgressBar
@@ -50,7 +75,10 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="3dp"
-        android:indeterminate="true"
+        android:indeterminate="false"
+        android:max="100"
+        android:progressTint="#4F8CFF"
+        android:progressBackgroundTint="#161A21"
         android:visibility="invisible" />
 
     <org.mozilla.geckoview.GeckoView
@@ -58,6 +86,71 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
+    <!-- Sahifadan qidirish paneli -->
+    <LinearLayout
+        android:id="@+id/findBar"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="#181C24"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/findText"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/url_bg"
+            android:hint="Sahifadan qidirish"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:singleLine="true"
+            android:textColor="#E8EAF0"
+            android:textColorHint="#7A8292"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/findCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="44dp"
+            android:gravity="center"
+            android:textColor="#9AA3B2"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/findPrev"
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="▲"
+            android:textColor="#E8EAF0"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/findNext"
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="▼"
+            android:textColor="#E8EAF0"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/findClose"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#E8EAF0"
+            android:textSize="18sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/log"
@@ -71,4 +164,77 @@
         android:textColor="#B8F5B0"
         android:textSize="11sp"
         android:visibility="gone" />
+
+    <!-- Pastki panel: orqaga, oldinga, bosh sahifa, asboblar, tablar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:background="#161A21"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/back"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="◀"
+            android:textColor="#E8EAF0"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/forward"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="▶"
+            android:textColor="#E8EAF0"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="⌂"
+            android:textColor="#E8EAF0"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/tools"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="⚡"
+            android:textColor="#4F8CFF"
+            android:textSize="22sp" />
+
+        <FrameLayout
+            android:id="@+id/tabsBox"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless">
+
+            <TextView
+                android:id="@+id/tabs"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:background="@drawable/tab_count_bg"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#E8EAF0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
 </LinearLayout>

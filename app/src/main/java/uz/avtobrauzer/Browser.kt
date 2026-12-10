@@ -26,10 +26,13 @@ import kotlin.coroutines.resumeWithException
 
 class AutomationException(msg: String) : Exception(msg)
 
-class Tab(val id: Int, val contextId: String?, val session: GeckoSession) {
+class Tab(val id: Int, val contextId: String?, val session: GeckoSession, val incognito: Boolean = false) {
     var url = ""
     var title = ""
     var canGoBack = false
+    var canGoForward = false
+    var progress = 0
+    var desktop = false
     var loading = false
     /** Har safar sahifa yuklanib bo'lganda bittaga oshadi. */
     var stopCount = 0
@@ -95,13 +98,17 @@ object Browser {
         contextId: String? = null,
         open: Boolean = true,
         select: Boolean = true,
+        incognito: Boolean = false,
     ): Tab {
         val app = ctx.applicationContext
         val rt = runtime(app)
         val sb = GeckoSessionSettings.Builder()
-        if (!contextId.isNullOrBlank()) sb.contextId(contextId)
+        val ctxId = if (incognito && contextId.isNullOrBlank()) "maxfiy-$nextTabId" else contextId
+        if (!ctxId.isNullOrBlank()) sb.contextId(ctxId)
+        if (incognito) sb.usePrivateMode(true)
+        Features.userAgent.ifBlank { null }?.let { sb.userAgentOverride(it) }
         val session = GeckoSession(sb.build())
-        val tab = Tab(nextTabId++, contextId?.ifBlank { null }, session)
+        val tab = Tab(nextTabId++, ctxId?.ifBlank { null }, session, incognito)
         setupDelegates(app, tab)
         extension?.let { attachExt(tab, it) }
         tabs.add(tab)
@@ -114,6 +121,16 @@ object Browser {
 
     fun navigate(tab: Tab, url: String) {
         tab.session.loadUri(url)
+    }
+
+    /** Kompyuter (desktop) versiyasini ochish yoki mobil versiyaga qaytish. */
+    fun setDesktop(tab: Tab, on: Boolean) {
+        tab.desktop = on
+        val st = tab.session.settings
+        st.userAgentMode = if (on) GeckoSessionSettings.USER_AGENT_MODE_DESKTOP else GeckoSessionSettings.USER_AGENT_MODE_MOBILE
+        st.viewportMode = if (on) GeckoSessionSettings.VIEWPORT_MODE_DESKTOP else GeckoSessionSettings.VIEWPORT_MODE_MOBILE
+        tab.session.reload()
+        changed()
     }
 
     fun select(tab: Tab) {
@@ -140,6 +157,7 @@ object Browser {
             override fun onPageStart(session: GeckoSession, url: String) {
                 tab.url = url
                 tab.loading = true
+                tab.progress = 5
                 tab.port = null
                 if (tab.portReady.isCompleted) tab.portReady = CompletableDeferred()
                 changed()
@@ -147,7 +165,14 @@ object Browser {
 
             override fun onPageStop(session: GeckoSession, success: Boolean) {
                 tab.loading = false
+                tab.progress = 100
                 tab.stopCount++
+                if (success) Features.onPageLoaded(tab)
+                changed()
+            }
+
+            override fun onProgressChange(session: GeckoSession, progress: Int) {
+                tab.progress = progress
                 changed()
             }
         }
@@ -160,11 +185,17 @@ object Browser {
         s.navigationDelegate = object : GeckoSession.NavigationDelegate {
             override fun onCanGoBack(session: GeckoSession, canGoBack: Boolean) {
                 tab.canGoBack = canGoBack
+                changed()
+            }
+
+            override fun onCanGoForward(session: GeckoSession, canGoForward: Boolean) {
+                tab.canGoForward = canGoForward
+                changed()
             }
 
             // target=_blank va window.open() -> yangi tab (shu context bilan)
             override fun onNewSession(session: GeckoSession, uri: String): GeckoResult<GeckoSession>? {
-                val t = newTab(app, contextId = tab.contextId, open = false, select = true)
+                val t = newTab(app, contextId = tab.contextId, open = false, select = true, incognito = tab.incognito)
                 AvtoLog.add("Yangi oyna ochildi: $uri")
                 return GeckoResult.fromValue(t.session)
             }
@@ -279,6 +310,7 @@ object BackgroundBridge : WebExtension.MessageDelegate {
             }
         })
         ready.complete(Unit)
+        Features.applyBackground()
     }
 
     suspend fun cmd(cmd: String, args: JSONObject, timeoutMs: Long = 10000): Any? {
